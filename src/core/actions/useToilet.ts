@@ -59,6 +59,7 @@ export const useToilet: CombinedAction = {
     Target: [ABCLTarget.Self("ItemButt")],
     MaxProgress: 0,
     Prerequisite: [Prerequisiter(Criteria, true)],
+    Criteria,
     useImage: <ActivityImageSetting>`${publicURL}/activity/toilet-temp.png`,
     run: (player, sender, info) => useToiletFunction(),
   },

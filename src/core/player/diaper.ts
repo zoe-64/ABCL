@@ -187,9 +187,13 @@ export function getDiaperSize(diaper: Item): number {
   if (diaper.Asset.Name === "PoofyDiaper" && diaper.Property?.TypeRecord?.typed === 1) {
     return ABCLdata.DiaperSizeScale.heavy_adult;
   }
-  return ABCLdata.DiaperSizeScale[
-    ABCLdata.Diapers[(diaper.Asset.DynamicGroupName + diaper.Asset.Name) as keyof typeof ABCLdata.Diapers].size as keyof typeof ABCLdata.DiaperSizeScale
-  ];
+  // the same asset can be worn in several groups with different sizes (e.g. ItemPelvisPoofyDiaper), so the group it
+  // is actually worn in wins over the group it is defined in
+  const diapers = ABCLdata.Diapers;
+  const wornKey = (diaper.Asset.Group.Name + diaper.Asset.Name) as keyof typeof diapers;
+  const definedKey = (diaper.Asset.DynamicGroupName + diaper.Asset.Name) as keyof typeof diapers;
+  const entry = diapers[wornKey] ?? diapers[definedKey];
+  return ABCLdata.DiaperSizeScale[entry.size as keyof typeof ABCLdata.DiaperSizeScale];
 }
 
 const UNDERWEAR_SLOTS = ["ItemPelvis", "Panties", "Panties_笨笨蛋Luzi", "SuitLower", "SuitLower_笨笨蛋Luzi"] as const;
@@ -335,20 +339,21 @@ export function applyRandomPacifier(player: Character = Player) {
     AssetGet("Female3DCG", slot, "HarnessPacifierGag"),
     AssetGet("Female3DCG", slot, "PacifierGag"),
   ].filter((item): item is Asset => Boolean(item));
-  const asset = InventoryGetRandom(Player, "ItemMouth", pacifiers);
+  // InventoryGetRandom() only accepts assets of one group, which none of the other slots' pacifiers belong to
+  const asset = pacifiers[Math.floor(Math.random() * pacifiers.length)];
   const items = getCrafts(slot).filter(item => item.Asset.Name === asset?.Name);
 
   if (items.length > 0 && Math.random() > 0.25) {
     const item = items[Math.floor(Math.random() * items.length)];
     if (!item || !item.Craft) return;
-    InventoryWear(Player, item.Asset.Name, slot);
-    InventoryCraft(null, Player, slot, item.Craft, true);
+    InventoryWear(player, item.Asset.Name, slot);
+    InventoryCraft(null, player, slot, item.Craft, true);
     sendChatLocal("The diaper goddess pacifies you");
     return;
   }
 
   if (!asset) return;
-  InventoryWear(Player, asset.Name, slot);
+  InventoryWear(player, asset.Name, slot);
   sendChatLocal("The diaper goddess pacifies you");
 }
 

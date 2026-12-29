@@ -1,0 +1,54 @@
+name: Test
+
+on:
+  push:
+    branches: [main, beta]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BC_PATH: ${{ github.workspace }}/.bondage-college/BondageClub
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.2.2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm run check
+
+      - name: Type-check tests
+        run: pnpm run test:check
+
+      - name: Restore Bondage Club
+        id: game
+        uses: actions/cache@v6
+        with:
+          path: .bondage-college
+          key: bondage-college-${{ hashFiles('tests/fetch-game.sh') }}
+
+      - name: Download Bondage Club
+        if: steps.game.outputs.cache-hit != 'true'
+        run: tests/fetch-game.sh .bondage-college
+
+      - name: Test
+        run: pnpm run test:coverage

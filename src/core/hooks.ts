@@ -86,6 +86,20 @@ export const sendRequestOtherDataPacket = () => {
  * @param {PluginServerChatRoomMessage} receivedMessage - The message data received from the server.
  */
 
+/** The accidents an activity can cause in the character it is done to. */
+const attemptActivityAccidents = (activityName: string | undefined) => {
+  const chance = activityName
+    ? (ACCIDENTS_ON_ACTIVITIES[activityName as keyof typeof ACCIDENTS_ON_ACTIVITIES] as { wetting?: number; messing?: number } | undefined)
+    : undefined;
+  if (!chance) return;
+  if (Player.ABCL.Settings.PeeMetabolism !== "Disabled" && chance.wetting && Math.random() < chance.wetting * (1 + 2 * abclPlayer.stats.Incontinence)) {
+    abclPlayer.attemptWetting(true);
+  }
+  if (Player.ABCL.Settings.PoopMetabolism !== "Disabled" && chance.messing && Math.random() < chance.messing * (1 + 2 * abclPlayer.stats.Incontinence)) {
+    abclPlayer.attemptSoiling(true);
+  }
+};
+
 const receivePacket = (receivedMessage: PluginServerChatRoomMessage) => {
   if (receivedMessage?.Content !== `${modIdentifier}Msg`) return;
   if (!receivedMessage.Sender || !receivedMessage.Dictionary) return;
@@ -373,6 +387,17 @@ const initHooks = async () => {
     receivePacket(args[0] as PluginServerChatRoomMessage);
     return next(args);
   });
+  // the game only runs ActivityRun() on the client of the one who acts, so an activity done to the player arrives
+  // as a chat message
+  HookManager.hookFunction("ChatRoomMessage", 1, (args, next) => {
+    const [message] = args as [ServerChatRoomMessage];
+    if (Player.ABCL.Settings.AccidentsByActivities && message?.Type === "Activity" && message.Sender !== Player.MemberNumber) {
+      const target = (message.Dictionary?.find((entry: any) => typeof entry.TargetCharacter === "number") as any)?.TargetCharacter;
+      const activityName = (message.Dictionary?.find((entry: any) => typeof entry.ActivityName === "string") as any)?.ActivityName;
+      if (target === Player.MemberNumber && activityName) attemptActivityAccidents(activityName);
+    }
+    return next(args);
+  });
   HookManager.hookFunction("CharacterRefresh", 1, (args, next) => {
     let [_character, _push] = args;
     if (_character.MemberNumber == Player.MemberNumber && shouldABCLActivate()) {
@@ -403,15 +428,8 @@ const initHooks = async () => {
   HookManager.hookFunction("ActivityRun", 1, (args, next) => {
     const result = next(args);
     const [_actor, acted, _targetGroup, ItemActivity, ..._rest] = args;
-    const activity = ItemActivity?.Activity;
-    if (Player.ABCL.Settings.AccidentsByActivities && acted.MemberNumber === Player.MemberNumber && activity.Name in ACCIDENTS_ON_ACTIVITIES) {
-      const chance = ACCIDENTS_ON_ACTIVITIES[activity.Name] as { wetting?: number; messing?: number };
-      if (Player.ABCL.Settings.PeeMetabolism !== "Disabled" && chance.wetting && Math.random() < chance.wetting * (1 + 2 * abclPlayer.stats.Incontinence)) {
-        abclPlayer.attemptWetting(true);
-      }
-      if (Player.ABCL.Settings.PoopMetabolism !== "Disabled" && chance.messing && Math.random() < chance.messing * (1 + 2 * abclPlayer.stats.Incontinence)) {
-        abclPlayer.attemptSoiling(true);
-      }
+    if (Player.ABCL.Settings.AccidentsByActivities && acted.MemberNumber === Player.MemberNumber) {
+      attemptActivityAccidents(ItemActivity?.Activity?.Name);
     }
     return result;
   });

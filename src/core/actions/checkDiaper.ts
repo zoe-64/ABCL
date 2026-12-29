@@ -32,6 +32,7 @@ export const checkDiaper: CombinedAction = {
     Target: [ABCLTarget.Any("ItemPelvis")],
     MaxProgress: 0,
     Prerequisite: [Prerequisiter(InsertCriteria), Prerequisiter(Criteria, true)],
+    Criteria,
     useImage: <ActivityImageSetting>`${publicURL}/activity/diaperCheck.png`,
     run: (player, sender, info) => RunAction(info, diaperCheckFunction),
   },

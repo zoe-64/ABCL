@@ -204,7 +204,7 @@ export const sendStatusMessage = (type: keyof ModStats, before: number, after: n
   const afterZone = getZoneIndex(afterPercent, thresholds);
 
   if (beforeZone === afterZone || afterZone === -1) return;
-  const threshold = thresholds[beforeZone];
+  const threshold = thresholds[afterZone];
   if (!threshold) return;
   const descMessage = threshold.message;
   const isLocal = Player.ABCL.Settings.StatusMessages[type];

@@ -1,3 +1,17 @@
 Technical:
 Refactored simple activities (sucking on pacifier/thumb, diaper pats, rubs and squishes, diaper face rub/sit, pouring water in diapers, licking and wiping puddles) into a data-driven format
 No gameplay changes are intended, please report any activity that behaves differently than before
+Added a test suite that runs the mod inside the real game code, and CI that type-checks and tests every pull request
+
+Fixed:
+Accidents by activities now also happen when another player does the activity to you
+Pees in Diaper now empties the bladder of the one who does it
+Poofy and Bulky diapers worn in the pelvis slot now use their pelvis size instead of the panties one
+The diaper goddess now puts a pacifier in the next free mouth slot when one is taken
+Status messages now describe the level you reached instead of the one you left
+The update notification only shows once per update
+Corrupt saved data now falls back to the defaults instead of breaking the mod
+Escape pauses the droplet catch minigame like its pause screen says, instead of leaving it
+The droplet catch minigame stops listening for keys and tab switches once it closes
+Accident cooldowns continue with the remaining time after a minigame paused them
+For other mods using the ABCL api: settings always reads the current data, the can* checks and activity shortcuts work

@@ -93,7 +93,7 @@ export const waitForElement = async (selector: string, options: { childCheck?: b
 
     const timeoutId = setTimeout(() => {
       observer.disconnect();
-      console.warn(`Element with selector "${selector}" not found within timeout`);
+      reject(new Error(`Element with selector "${selector}" not found within timeout`));
     }, options.timeout || 10000);
   });
 };
@@ -115,8 +115,9 @@ export class Throttler {
     this.pausedOffset = this.lastCallTime - this.pausedTime;
   }
   resume() {
+    this.lastCallTime = Date.now() + this.pausedOffset;
+    this.pausedOffset = 0;
     this.pausedTime = null;
-    this.lastCallTime = Date.now() - this.pausedOffset;
   }
   check(): boolean {
     if (this.pausedTime) {

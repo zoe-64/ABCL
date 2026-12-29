@@ -55,8 +55,4 @@ export const DIAPER_USAGE_SOUNDS = {
     clips: ["short_diaper_wetting.mp3"],
     volume: 0.1,
   },
-  puddle: {
-    clips: ["short_diaper_wetting.mp3"],
-    volume: 0.1,
-  },
 } as const;

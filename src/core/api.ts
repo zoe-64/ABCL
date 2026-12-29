@@ -1,7 +1,9 @@
 import { ABCLAdmins } from "src/constants";
 import { inModSubscreen } from "src/screens/Settings";
+import { dataActions } from "./actionBuilder";
 import { changeDiaper, changeDiaperRequest } from "./actions/changeDiaper";
 import { checkDiaper, diaperCheckFunction } from "./actions/checkDiaper";
+import { diaperPeeOthersDiaperRequest } from "./actions/diaperPeeOthersDiaper";
 import { usePotty, usePottyFunction } from "./actions/usePotty";
 import { useToilet, useToiletFunction } from "./actions/useToilet";
 import { nameTransformationCache, sendDataToAction, sendUpdateMyData } from "./hooks";
@@ -53,25 +55,27 @@ export function initApi(): void {
     soil: abclPlayer.soil,
     attemptSoiling: abclPlayer.attemptSoiling,
 
-    settings: Player.ABCL.Settings,
+    get settings() {
+      return Player.ABCL.Settings;
+    },
     stats: abclPlayer.stats,
     actions: {
       changeDiaper: changeDiaperRequest,
       checkDiaper: diaperCheckFunction,
 
-      diaperFaceRub: () => sendDataToAction("diaperFaceRub", undefined, Player.MemberNumber),
-      diaperFaceSit: () => sendDataToAction("diaperFaceSit", undefined, Player.MemberNumber),
-      diaperPatBack: () => sendDataToAction("diaperPatBack", undefined, Player.MemberNumber),
-      diaperPatFront: () => sendDataToAction("diaperPatFront", undefined, Player.MemberNumber),
-      diaperPeeOthersDiaper: () => sendDataToAction("diaperPeeOthersDiaper", undefined, Player.MemberNumber),
-      diaperPour: () => sendDataToAction("diaperPour", undefined, Player.MemberNumber),
-      diaperRubBack: () => sendDataToAction("diaperRubBack", undefined, Player.MemberNumber),
-      diaperRubFront: () => sendDataToAction("diaperRubFront", undefined, Player.MemberNumber),
-      diaperSquishBack: () => sendDataToAction("diaperSquishBack", undefined, Player.MemberNumber),
-      diaperSquishFront: () => sendDataToAction("diaperSquishFront", undefined, Player.MemberNumber),
+      diaperFaceRub: () => dataActions.diaperFaceRub.request(Player),
+      diaperFaceSit: () => dataActions.diaperFaceSit.request(Player),
+      diaperPatBack: () => dataActions.diaperPatBack.request(Player),
+      diaperPatFront: () => dataActions.diaperPatFront.request(Player),
+      diaperPeeOthersDiaper: () => diaperPeeOthersDiaperRequest(Player, abclPlayer.stats.BladderValue),
+      diaperPour: () => dataActions.diaperPour.request(Player),
+      diaperRubBack: () => dataActions.diaperRubBack.request(Player),
+      diaperRubFront: () => dataActions.diaperRubFront.request(Player),
+      diaperSquishBack: () => dataActions.diaperSquishBack.request(Player),
+      diaperSquishFront: () => dataActions.diaperSquishFront.request(Player),
 
-      wipePuddle: () => sendDataToAction("wipePuddle", undefined, Player.MemberNumber),
-      lickPuddle: () => sendDataToAction("lickPuddle", undefined, Player.MemberNumber),
+      wipePuddle: () => dataActions.wipePuddle.request(Player),
+      lickPuddle: () => dataActions.lickPuddle.request(Player),
 
       sendABCLmessage: (message: string, isLocal?: boolean) => sendDataToAction("onABCLMessage", { message, local: isLocal }, Player.MemberNumber),
 
@@ -79,16 +83,16 @@ export function initApi(): void {
       usePotty: () => usePottyFunction(),
 
       get canUseToilet() {
-        return useToilet.activity?.Criteria?.(Player).isOk() ?? false;
+        return useToilet.activity?.Criteria?.(Player, true).isOk() ?? false;
       },
       get canUsePotty() {
-        return usePotty.activity?.Criteria?.(Player).isOk() ?? false;
+        return usePotty.activity?.Criteria?.(Player, true).isOk() ?? false;
       },
       get canChangeDiaper() {
-        return changeDiaper.activity?.Criteria?.(Player).isOk() ?? false;
+        return changeDiaper.activity?.Criteria?.(Player, true).isOk() ?? false;
       },
       get canCheckDiaper() {
-        return checkDiaper.activity?.Criteria?.(Player).isOk() ?? false;
+        return checkDiaper.activity?.Criteria?.(Player, true).isOk() ?? false;
       },
     },
     raw: {

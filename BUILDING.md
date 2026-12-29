@@ -4,7 +4,7 @@ ABCL ("Adult Baby Club Lover") is a Tampermonkey/ViolentMonkey userscript addon 
 
 This document covers setting up a local build and cutting **minor** and **major** releases. For the end-user install guide, see [`README.md`](./README.md); for the contributor fork/clone workflow, see [`src/docs/readme.md`](./src/docs/readme.md).
 
-> Releases here are **manual**: there is no CI pipeline and the project does **not** use git tags. The version is the `version` field in [`package.json`](./package.json), and each release's built files live in a `versions/<version>/` directory that is committed to git so [GitHub Pages](https://zoe-64.github.io/ABCL/versions/) can serve it.
+> Releases here are **manual**: CI only type-checks and tests, it does not build or publish, and the project does **not** use git tags. The version is the `version` field in [`package.json`](./package.json), and each release's built files live in a `versions/<version>/` directory that is committed to git so [GitHub Pages](https://zoe-64.github.io/ABCL/versions/) can serve it.
 
 ---
 
@@ -23,13 +23,34 @@ pnpm install      # or: npm install
 
 ## Type-check
 
-There is **no automated test runner** in this project — `tsc --noEmit` is the only pre-build/pre-merge verification:
-
 ```sh
-pnpm run check    # tsc --noEmit
+pnpm run check         # tsc --noEmit
+pnpm run test:check    # the same, including the tests
 ```
 
 Run this before building or releasing.
+
+## Tests
+
+The tests in [`tests/`](./tests) use Jest and run the mod inside the **real Bondage Club code**, without a server or a browser. They look for the game at `../Bondage-College/BondageClub`. If you don't have a clone there, download the version CI uses with:
+
+```sh
+tests/fetch-game.sh
+```
+
+To use a clone somewhere else, set `BC_PATH` to its `BondageClub` directory.
+
+```sh
+pnpm test                                 # everything
+pnpm test tests/core/player.test.ts       # one file
+pnpm run test:watch                       # rerun on changes
+pnpm run test:coverage                    # also fails when coverage drops below the limits in jest.config.js
+VERBOSE=1 pnpm test                       # show console output, which is hidden by default
+```
+
+- [`tests/utils/game.ts`](./tests/utils/game.ts) has helpers to add players, wear items, do activities, and receive or inspect packets. Network requests are blocked, and a test that makes one fails.
+- **Known bugs** are recorded with `it.failing` and a comment explaining the cause. Such a test passes while the bug exists and fails once it is fixed; then change it to `it`.
+- CI ([`.github/workflows/test.yml`](./.github/workflows/test.yml)) runs the type-checks and tests on pull requests and on pushes to `main` and `beta`. The game version it uses is set in [`tests/fetch-game.sh`](./tests/fetch-game.sh).
 
 ## Dev build + local serve
 
@@ -96,7 +117,7 @@ The build is driven by [`rollup.config.js`](./rollup.config.js), which is a func
 
 1. Work on the correct branch: `main` for stable, `beta` for beta preview.
 2. Ensure a clean working tree (`git status`).
-3. `pnpm run check` passes.
+3. `pnpm run check` and `pnpm test` pass.
 4. Add a per-version changelog entry at `src/changelog/<version>.txt`, following the existing convention (see `src/changelog/2.3.15.txt` etc.).
 
 ### The build script

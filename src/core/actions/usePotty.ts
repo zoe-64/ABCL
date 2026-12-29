@@ -63,6 +63,7 @@ export const usePotty: CombinedAction = {
     Target: [ABCLTarget.Self("ItemButt")],
     MaxProgress: 0,
     Prerequisite: [Prerequisiter(Criteria, true)],
+    Criteria,
     useImage: <ActivityImageSetting>`${publicURL}/activity/potty-temp.png`,
     run: (player: Character, sender, info) => usePottyFunction(),
   },

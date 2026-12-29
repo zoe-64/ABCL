@@ -456,22 +456,12 @@ export const abclPlayer = {
             children: ["Try to resist"],
           },
         }),
-        ElementButton.Create(
-          "abcl-chat-button-letgo",
-          function () {
-            if (!abclPlayer.pendingMiniGameTimeout) return;
-            clearTimeout(abclPlayer.pendingMiniGameTimeout);
-            abclPlayer.pendingMiniGameTimeout = null;
-            isWet ? WetMinigameResult(false) : MessMinigameResult(false);
+        ElementButton.Create("abcl-chat-button-letgo", null, null, {
+          button: {
+            classList: ["abcl-chat-button"],
+            children: ["Let go"],
           },
-          null,
-          {
-            button: {
-              classList: ["abcl-chat-button"],
-              children: ["Let go"],
-            },
-          },
-        ),
+        }),
       ],
     });
     ChatRoomSendLocal(

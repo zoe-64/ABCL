@@ -6,9 +6,9 @@ import { sendDataToAction } from "../hooks";
 import { abclPlayer } from "../player/player";
 import { getCharacter, replace_template, sendABCLAction } from "../player/playerUtils";
 
-const diaperPeeOthersDiaperRequest = (player: Character, volume: number) => {
-  if (player.MemberNumber !== Player.MemberNumber) return sendDataToAction("diaper-pee-others-diaper", { volume: volume }, player.MemberNumber);
+export const diaperPeeOthersDiaperRequest = (player: Character, volume: number) => {
   abclPlayer.stats.BladderValue = 0;
+  if (player.MemberNumber !== Player.MemberNumber) return sendDataToAction("diaper-pee-others-diaper", { volume: volume }, player.MemberNumber);
   diaperPeeOthersDiaperFunction(player, volume);
 };
 export const diaperPeeOthersDiaperFunction = (player: Character, volume: number) => {

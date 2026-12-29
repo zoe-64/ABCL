@@ -20,7 +20,8 @@ export class InputManager {
   }
   setup(canvas: HTMLCanvasElement): void {
     this.canvas = canvas;
-    document.addEventListener("keydown", this.boundKeyDown);
+    // captured, so this runs before the game's GameKeyDown, which would leave the minigame on Escape
+    document.addEventListener("keydown", this.boundKeyDown, true);
     document.addEventListener("keyup", this.boundKeyUp);
     document.addEventListener("visibilitychange", this.boundVisibilityChange);
     this.canvas.addEventListener("mousemove", this.boundMouseMove);
@@ -30,8 +31,9 @@ export class InputManager {
   }
 
   cleanup(): void {
-    document.removeEventListener("keydown", this.boundKeyDown);
+    document.removeEventListener("keydown", this.boundKeyDown, true);
     document.removeEventListener("keyup", this.boundKeyUp);
+    document.removeEventListener("visibilitychange", this.boundVisibilityChange);
     if (this.canvas) {
       this.canvas.removeEventListener("mousemove", this.boundMouseMove);
       this.canvas.removeEventListener("touchmove", this.boundTouchMove);
@@ -43,6 +45,7 @@ export class InputManager {
   private handleKeyDown(event: KeyboardEvent): void {
     if (event.key === "Escape" || event.key === "p" || event.key === "P") {
       event.preventDefault();
+      if (event.key === "Escape") event.stopImmediatePropagation();
       this.game.togglePause();
       return;
     }
