@@ -1,3 +1,4 @@
+import { logger } from "../logger";
 import { generateUniqueID, waitForElement } from "../utils";
 
 export const abclStatsWindow = {
@@ -7,7 +8,7 @@ export const abclStatsWindow = {
     abclStatsWindow.state = updater(abclStatsWindow.state);
   },
   setMemberNumber: (memberNumber: number) => {
-    abclStatsWindow.setMemberNumber(memberNumber);
+    abclStatsWindow.memberNumber = memberNumber;
   },
   update: () => {
     abclStatsWindow.setState(v => v + 1);
@@ -48,5 +49,6 @@ export const initOverlay = () => {
       } catch (err) {
         // this is not an error worth caring about
       }
-    });
+    })
+    .catch(error => logger.warn(`Overlay not initialized: ${error}`));
 };

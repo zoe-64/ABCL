@@ -73,7 +73,6 @@ export class Particle {
 
     const lifeRatio = this.life / this.startLife;
 
-    // Grow then shrink
     if (lifeRatio > 0.6) {
       const progress = (1 - lifeRatio) / 0.4;
       this.size = this.startSize + (this.maxSize - this.startSize) * progress;
@@ -81,7 +80,6 @@ export class Particle {
       this.size = this.maxSize * (lifeRatio / 0.6);
     }
 
-    // Fade in then fade out
     if (lifeRatio > 0.7) {
       this.alpha = ((1 - lifeRatio) / 0.3) * this.maxAlpha;
     } else if (lifeRatio > 0.3) {
@@ -115,7 +113,6 @@ export class ParticleSystem {
     lifeVariance: 0.4,
     positionVariance: 10,
     particlesPerSpawn: 3,
-    // Particle defaults
     size: 20,
     maxSize: 40,
     alpha: 0.8,

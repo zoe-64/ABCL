@@ -6,7 +6,6 @@ const generic = {
   "generic-soggy": ["soggy", "wet", "soaked", "damp"],
 };
 const soiling = {
-  // Core building blocks
   "soiling-verb": ["soils", "poops in", "soils in", "makes a mess in"],
   "soiling-undies-action": ["#soiling-verb# #pronoun-their# #character-undies#"],
   "soiling-reaction": [
@@ -38,7 +37,6 @@ const soiling = {
 };
 
 const wetting = {
-  // Core building blocks
   "wetting-verb": ["wets", "soaks", "pees in", "lets go in", "leaks in"],
   "wetting-undies-action": ["#wetting-verb# #pronoun-their# #character-undies#"],
   "wetting-reaction": [
@@ -188,6 +186,15 @@ const spells = {
     "#character-name# presses a hand to #pronoun-their# tummy as the urge to pee grows.",
   ],
 };
+
+export type GrammarKey =
+  | keyof typeof generic
+  | keyof typeof soiling
+  | keyof typeof wetting
+  | keyof typeof pacifier
+  | keyof typeof thumb
+  | keyof typeof changeDiaper
+  | keyof typeof spells;
 
 let cached: ReturnType<typeof createGrammar> | undefined;
 export const grammar = {

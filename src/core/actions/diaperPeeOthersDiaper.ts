@@ -6,9 +6,9 @@ import { sendDataToAction } from "../hooks";
 import { abclPlayer } from "../player/player";
 import { getCharacter, replace_template, sendABCLAction } from "../player/playerUtils";
 
-const diaperPeeOthersDiaperRequest = (player: Character, volume: number) => {
-  if (player.MemberNumber !== Player.MemberNumber) return sendDataToAction("diaper-pee-others-diaper", { volume: volume }, player.MemberNumber);
+export const diaperPeeOthersDiaperRequest = (player: Character, volume: number) => {
   abclPlayer.stats.BladderValue = 0;
+  if (player.MemberNumber !== Player.MemberNumber) return sendDataToAction("diaper-pee-others-diaper", { volume: volume }, player.MemberNumber);
   diaperPeeOthersDiaperFunction(player, volume);
 };
 export const diaperPeeOthersDiaperFunction = (player: Character, volume: number) => {
@@ -28,24 +28,6 @@ export type diaperPeeOthersDiaperListeners = {
 
 const InsertCriteria = ComposePrerequisites(checkIsABCL, checkIsDiapered);
 const Criteria = Printable(ComposePrerequisites(InsertCriteria, checkIsRestrained, checkBladderIsntEmpty));
-
-// function InsertCriteria(player: Character): CriteriaResult {
-//   let message = null;
-//   if (!isABCLPlayer(player)) message ??= "They are not an ABCL player.";
-//   if (!hasDiaper(player)) message ??= "They are not diapered.";
-//   return CriteriaResult.fromMessage(message);
-// }
-
-// function Criteria(player: Character, silent?: boolean) {
-//   const result = InsertCriteria?.(player);
-//   let message = result?.toMessage();
-//   if (Player.IsRestrained()) message ??= "You are restrained.";
-//   if (player === Player) message ??= "You can't pee in your own diaper."; // that's a funny one
-//   if (abclPlayer.stats.BladderFullness < 0.15) message ??= "Your bladder is empty.";
-
-//   if (!silent && message) sendChatLocal(message);
-//   return CriteriaResult.fromMessage(message);
-// }
 
 export const diaperPeeOthersDiaper: CombinedAction = {
   activity: {

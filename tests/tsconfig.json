@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["preact", "jest"],
+    "checkJs": false,
+    "allowJs": false
+  },
+  "files": ["../node_modules/jest-expect-message/types/index.d.ts", "../node_modules/jest-extended/types/index.d.ts"],
+  "include": ["../node_modules/bc-stubs/bc/**/*.d.ts", "../src/**/*", "./**/*.ts", "./**/*.tsx"]
+}

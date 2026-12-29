@@ -57,20 +57,13 @@ export const usePottyFunction = () => {
 
 const Criteria = Printable(checkHasPotty);
 
-// function Criteria(player: Character, silent?: boolean): CriteriaResult {
-//   const result = InsertCriteria?.(player);
-//   let message = result?.toMessage();
-//   if (!player.Appearance.some(item => item.Asset.Name == "Potty")) message ??= "You don't have a potty to use!";
-//   if (!silent && message) sendChatLocal(message);
-//   return CriteriaResult.fromMessage(message);
-// }
-
 export const usePotty: CombinedAction = {
   activity: {
     Name: "Sit and Use Potty",
     Target: [ABCLTarget.Self("ItemButt")],
     MaxProgress: 0,
     Prerequisite: [Prerequisiter(Criteria, true)],
+    Criteria,
     useImage: <ActivityImageSetting>`${publicURL}/activity/potty-temp.png`,
     run: (player: Character, sender, info) => usePottyFunction(),
   },

@@ -47,7 +47,6 @@ const MenuPage = styled.div<JSX.IntrinsicElements["div"]>`
       width: 100%;
     }
     > div {
-      /* content */
       margin-top: 2.1%;
       margin-bottom: 0.7%;
     }
@@ -96,7 +95,6 @@ const shineSweep = keyframes`
 `;
 
 const PatreonLink = styled.a`
-  /* Layout & Sizing */
   position: relative;
   display: inline-block;
   padding: 0.5em;

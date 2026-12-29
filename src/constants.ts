@@ -16,7 +16,7 @@ export const INCONTINENCE_ON_TOILET_USE = -0.02;
 export const INCONTINENCE_ON_STATS_OVERFLOW = 0.25; // bowel/bladder overflow, += value * (1-incontinence)
 export const STATS_OVERFLOW_LIMIT = 1;
 export const PUDDLE_MAX_SIZE = 250;
-export const MENTAL_REGRESSION_STRUGGLE_STANDING_UP_THRESHOLD = 0.6; // when standing up becomes harder
+export const MENTAL_REGRESSION_STRUGGLE_STANDING_UP_THRESHOLD = 0.6;
 export const MENTAL_REGRESSION_SUCKING_HABIT_THRESHOLD = 0.4;
 export const MENTAL_REGRESSION_DROOL_THRESHOLD = 0.7;
 export const MENTAL_REGRESSION_SUCKING_RESIST_FAIL_THRESHOLD = 0.8; // auto-sucking verify button always fails at/above this regression
@@ -52,10 +52,6 @@ export const DIAPER_USAGE_SOUNDS = {
     volume: 0.1,
   },
   misc_wetting: {
-    clips: ["short_diaper_wetting.mp3"],
-    volume: 0.1,
-  },
-  puddle: {
     clips: ["short_diaper_wetting.mp3"],
     volume: 0.1,
   },

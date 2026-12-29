@@ -78,12 +78,12 @@ export abstract class AccidentMiniGame extends BaseMiniGame {
     this.AccidentVelocity = 0;
     this.AccidentAcceleration = 0;
     if (typeof MiniGameDifficulty != "number") {
-      MiniGameTimer = CommonTime() + this.BaseGameLength; // 5 seconds base
+      MiniGameTimer = CommonTime() + this.BaseGameLength;
       this.AccidentChallenge = 5;
     } else {
       var difficultyTimeAdd = (MiniGameDifficulty - 8) * 0.25;
       this.AccidentGameDuration = this.BaseGameLength + 1000 * difficultyTimeAdd;
-      MiniGameTimer = this.GameStartTime + this.AccidentGameDuration; // One extra second per challenge level, minus a third of a second per willpower.
+      MiniGameTimer = this.GameStartTime + this.AccidentGameDuration;
       this.AccidentChallenge = MiniGameDifficulty;
     }
 
@@ -115,7 +115,6 @@ export abstract class AccidentMiniGame extends BaseMiniGame {
   RunGame(delta: number) {
     var timeElapsed = (this.AccidentGameDuration + CommonTime() - MiniGameTimer) / 1000;
 
-    // Adjust acceleration every .4s ticks
     if (CommonTime() > this.AccidentNextTick) {
       this.AccidentNextTick = CommonTime() + 400;
       this.AccidentAcceleration = -(this.AccidentChallenge * 1.25) - timeElapsed * Math.random();
@@ -131,13 +130,6 @@ export abstract class AccidentMiniGame extends BaseMiniGame {
 
     DrawProgressBar(500 - this.AccidentMaxPosition, 800, 2 * this.AccidentMaxPosition, 50, 100 * (this.AccidentPosition / this.AccidentMaxPosition));
     DrawText(this.hintText, 500, 875, "white", "black");
-
-    // var debugStr = "Chal: " + this.AccidentChallenge + " Pos: " + this.AccidentPosition + " Vel: " + this.AccidentVelocity + " Acc: " + this.AccidentAcceleration;
-    // var prev = MainCanvas.textAlign;
-    // MainCanvas.textAlign = "left";
-    // DrawText(debugStr, 0, 100, "White", "Black");
-    // MainCanvas.textAlign = prev;
-    // console.info(debugStr);
   }
 
   Run() {
@@ -154,7 +146,6 @@ export abstract class AccidentMiniGame extends BaseMiniGame {
   }
 
   Click() {
-    //CommonIsMobile
     if (this.IsGameActive) this.AccidentVelocity = Math.max(this.AccidentVelocity + (getRandomInt(11) + 5), 20);
   }
 }

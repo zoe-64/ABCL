@@ -8,7 +8,6 @@ interface ChangelogEntry {
   content: string;
 }
 
-// Utility function to fetch contents of each file
 async function fetchChangelogs(dirUrl: string): Promise<ChangelogEntry[]> {
   const directoryItems: GitHubFileItem[] = await getDirectoryContents(dirUrl);
 

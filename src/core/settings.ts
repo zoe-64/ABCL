@@ -190,7 +190,8 @@ const defaultData: ModStorageModel = {
 };
 
 export const updateData = (newData: PartialDeep<ModStorageModel>) => {
-  Player.ABCL = merge(Player.ABCL || defaultData, newData);
+  // merging into defaultData would write into the exported defaults
+  Player.ABCL = merge(Player.ABCL ?? structuredClone(defaultData), newData);
   syncData();
 };
 export const syncData = debounce(() => {
@@ -202,23 +203,27 @@ export const syncData = debounce(() => {
   updatePlayerClothes();
 }, 1000);
 
-//const devMode = false; use clearData() // Manually toggle during local development if needed to clear settings
 export const loadOrGenerateData = async () => {
   const dataString = LZString.decompressFromBase64(Player.ExtensionSettings.ABCL);
-  const data = dataString
-    ? JSON.parse(dataString)
-    : {
-        Settings: {},
-        Stats: {},
-        SettingPermissions: {},
-        Version: ModVersion,
-      };
+  let data;
+  try {
+    data = dataString ? JSON.parse(dataString) : undefined;
+  } catch (error) {
+    logger.warn(`Could not read the saved data, starting fresh: ${error}`);
+  }
+  data ??= {
+    Settings: {},
+    Stats: {},
+    SettingPermissions: {},
+    Version: ModVersion,
+  };
   if (data.LastVersion && data.LastVersion.trim() != ModVersion.trim()) {
+    const previousVersion = data.LastVersion;
     summarizeVersionRange("https://github.com/zoe-64/ABCL/src/changelog", data.Version, ModVersion).then(result => {
       if (!result) return;
       setTimeout(() => {
         ServerAccountBeep({
-          Message: `ABCL Updated! ${data.LastVersion} -> ${ModVersion}\nSee settings for full changelog.\n\n${result.combinedText}`,
+          Message: `ABCL Updated! ${previousVersion} -> ${ModVersion}\nSee settings for full changelog.\n\n${result.combinedText}`,
           MemberNumber: ABCLOwner,
           MemberName: "Zoe - author of ABCL",
           ChatRoomSpace: "",
@@ -270,18 +275,18 @@ export const loadOrGenerateData = async () => {
       ],
     });
   }
-  data.LastVersion = data.Version;
+  data.LastVersion = ModVersion;
 
+  // merging into the exported defaults directly would change them for the next player
   const modStorageObject = merge(
-    {
+    structuredClone({
       Settings: defaultSettings,
       Stats: defaultStats,
       SettingPermissions: defaultSettingPermissions,
-    } satisfies ModStorageModel,
+    } satisfies ModStorageModel),
     data,
     {
       Version: modVersion,
-      //  LastVersion: data.Version,
     },
   );
   logger.debug({ message: "Merged settings object", modStorageObject });

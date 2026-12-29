@@ -46,6 +46,7 @@ export const changeDiaper: CombinedAction = {
     MaxProgress: 0,
     Target: [ABCLTarget.Any("ItemPelvis")],
     Prerequisite: [Prerequisiter(InsertCriteria), Prerequisiter(Criteria, true)],
+    Criteria,
     useImage: <ActivityImageSetting>`${publicURL}/activity/changeDiaper.svg`,
     run: (acted, acting, info) => RunAction(info, changeDiaperRequest),
   },

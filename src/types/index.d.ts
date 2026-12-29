@@ -74,7 +74,6 @@ interface ModSettings {
   DiaperUsageSounds: boolean;
   UseNewMiniGame: boolean;
 
-  // cruel settings
   IncontinenceOnlyIncrease: boolean;
   MentalRegressionOnlyIncrease: boolean;
   ForceDiapers: boolean;
@@ -82,7 +81,6 @@ interface ModSettings {
   PrefixNamesWithCaregiverTitles: boolean;
   HideStats: boolean;
 
-  // automatic behavior settings
   DisableAutoDrool: boolean;
   DisableWeakLegs: boolean;
   DisableAutoSucking: boolean;

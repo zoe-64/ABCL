@@ -14,14 +14,6 @@ export const pauseStatsFunction = () => {
 
 const Criteria = Printable(checkCanPauseStats);
 
-// function Criteria(player: Character, silent?: boolean): CriteriaResult {
-//   const result = InsertCriteria?.(player);
-//   let message = result?.toMessage();
-//   if (Player.ABCL.SettingPermissions.PauseStats) message ??= "Your parent(s) don't allow you to pause your stats";
-//   if (!silent && message) sendChatLocal(message);
-//   return CriteriaResult.fromMessage(message);
-// }
-
 export const pauseStats: CombinedAction = {
   activity: {
     Name: "Pause Stats",

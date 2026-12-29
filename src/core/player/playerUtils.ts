@@ -23,8 +23,7 @@ export const getCharacter = (identifier: string | number | Character): Character
     );
   });
   if (characters.length === 0) return undefined;
-  else if (characters.length > 1)
-    return characters[0]; //throw new Error(`More than one character matches ${identifier}!`);
+  else if (characters.length > 1) return characters[0];
   else return characters[0];
 };
 
@@ -205,7 +204,7 @@ export const sendStatusMessage = (type: keyof ModStats, before: number, after: n
   const afterZone = getZoneIndex(afterPercent, thresholds);
 
   if (beforeZone === afterZone || afterZone === -1) return;
-  const threshold = thresholds[beforeZone];
+  const threshold = thresholds[afterZone];
   if (!threshold) return;
   const descMessage = threshold.message;
   const isLocal = Player.ABCL.Settings.StatusMessages[type];
