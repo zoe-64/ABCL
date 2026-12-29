@@ -10,12 +10,8 @@ export const initSettingsScreen = async () => {
     Identifier: modIdentifier,
     ButtonText: `${ModName} Settings`,
     Image: `${publicURL}/abcl.png`,
-    run: () => {
-      //DrawButton(1815, 75, 90, 90, "", "White", "Icons/Exit.png");
-    },
-    click: () => {
-      // if (MouseIn(1815, 75, 90, 90)) PreferenceSubscreenExtensionsExit();
-    },
+    run: () => {},
+    click: () => {},
     exit: () => {
       getElement(document.body, "#ABCL-settings-page").classList.add(`ABCL-hidden`);
       syncData();

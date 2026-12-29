@@ -58,7 +58,6 @@ export const getMyMaxPermissionLevel = (target: Character) => {
   return PermissionLevels.Anyone;
 };
 
-// might be useful
 export class Saver {
   private lastSaveTime: number = 0;
   private allowedSaveInterval: number;

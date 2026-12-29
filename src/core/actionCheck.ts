@@ -72,3 +72,22 @@ export function checkHasPotty(player: Character): CriteriaResult {
 export function checkIsMentalRegressionTooHighSelf(player: Character): CriteriaResult {
   return CriteriaResult.OkIf(abclPlayer.stats.MentalRegression < 0.3, "Your mental regression is too high to use the toilet.");
 }
+
+export const CHECKS = {
+  isABCL: checkIsABCL,
+  isDiapered: checkIsDiapered,
+  isSelfDiapered: checkIsSelfDiapered,
+  isDiaperLocked: checkIsDiaperLocked,
+  isRestrained: checkIsRestrained,
+  canCheckDiaper: checkCanCheckDiaper,
+  isOnFlatSurface: checkIsOnFlatSurface,
+  bladderIsntEmpty: checkBladderIsntEmpty,
+  hasPuddle: checkHasPuddle,
+  hasPacifier: checkHasPacifier,
+  isMouthNotBlocked: checkIsMouthNotBlocked,
+  canPauseStats: checkCanPauseStats,
+  hasPotty: checkHasPotty,
+  isMentalRegressionTooHighSelf: checkIsMentalRegressionTooHighSelf,
+} satisfies Record<string, (player: Character) => CriteriaResult>;
+
+export type CheckName = keyof typeof CHECKS;

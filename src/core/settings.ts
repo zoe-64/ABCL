@@ -202,7 +202,6 @@ export const syncData = debounce(() => {
   updatePlayerClothes();
 }, 1000);
 
-//const devMode = false; use clearData() // Manually toggle during local development if needed to clear settings
 export const loadOrGenerateData = async () => {
   const dataString = LZString.decompressFromBase64(Player.ExtensionSettings.ABCL);
   const data = dataString
@@ -281,7 +280,6 @@ export const loadOrGenerateData = async () => {
     data,
     {
       Version: modVersion,
-      //  LastVersion: data.Version,
     },
   );
   logger.debug({ message: "Merged settings object", modStorageObject });

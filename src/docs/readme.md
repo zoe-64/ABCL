@@ -5,25 +5,29 @@ Majority of BC addons are coded in Typescript, you will need to install node and
 To contribute to a repository:
 
 1. Fork the repository
-Press "Fork" button on the repository page
+   Press "Fork" button on the repository page
 
 2. Clone the repository
 
 3. Install dependancies
+
 ```sh
 npm install
 ```
+
 or your prefered package manager.
 
 4. Run / build the addon
-At this stage you should be able to run build scripts and run scripts
+   At this stage you should be able to run build scripts and run scripts
 
 ```sh
 npm run watch
 ```
+
 Will build and serve a scipt on http://localhost:3041
 
 You can then use a ViolentMonkey / TamperMonkey usersript to load your dev version:
+
 ```js
 // ==UserScript==
 // @name ABCL (Loader)

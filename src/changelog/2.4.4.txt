@@ -1,0 +1,3 @@
+Technical:
+Refactored simple activities (sucking on pacifier/thumb, diaper pats, rubs and squishes, diaper face rub/sit, pouring water in diapers, licking and wiping puddles) into a data-driven format
+No gameplay changes are intended, please report any activity that behaves differently than before

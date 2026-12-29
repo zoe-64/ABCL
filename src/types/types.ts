@@ -1,20 +1,7 @@
-import { diaperRubFrontListeners } from "src/core/actions/diaperRubFront";
-import { changeDiaperListeners } from "../core/actions/changeDiaper";
-import { lickPuddleListeners } from "../core/actions/lickPuddle";
-import { diaperUsageSoundListeners, onABCLMessageListeners } from "../core/actions/onABCLMessage";
-import { suckPacifierListeners } from "../core/actions/suckPacifier";
-import { suckThumbListeners } from "../core/actions/suckThumb";
-
-import { diaperFaceRubListeners } from "src/core/actions/diaperFaceRub";
-import { diaperFaceSitListeners } from "src/core/actions/diaperFaceSit";
-import { diaperPatBackListeners } from "src/core/actions/diaperPatBack";
-import { diaperPatFrontListeners } from "src/core/actions/diaperPatFront";
-import { diaperPeeOthersDiaperListeners } from "src/core/actions/diaperPeeOthersDiaper";
-import { diaperPourListeners } from "src/core/actions/diaperPour";
-import { diaperRubBackListeners } from "src/core/actions/diaperRubBack";
-import { diaperSquishBackListeners } from "src/core/actions/diaperSquishBack";
-import { diaperSquishFrontListeners } from "src/core/actions/diaperSquishFront";
-import { wipePuddleListeners } from "../core/actions/wipePuddle";
+import type { DeclarativeListeners } from "../core/actionBuilder";
+import type { changeDiaperListeners } from "../core/actions/changeDiaper";
+import type { diaperPeeOthersDiaperListeners } from "../core/actions/diaperPeeOthersDiaper";
+import type { diaperUsageSoundListeners, onABCLMessageListeners } from "../core/actions/onABCLMessage";
 import { ModVersion } from "./definitions";
 
 import { ActivityImageSetting, ExCustomActivityPrerequisite } from "@sugarch/bc-activity-manager";
@@ -53,7 +40,6 @@ export const MiniGameDifficultyToNumber = Object.freeze({
   Impossible: 10,
 }) satisfies Record<MiniGameDifficulty, number>;
 
-// entries
 export type NewSettingsEntry = {
   type: "newSettings";
   settings: Partial<ModSettings>;
@@ -112,23 +98,11 @@ export enum PermissionLevels {
 }
 
 export type HookListener<T> = (raw: PluginServerChatRoomMessage, data: T) => void;
-export type ListenerTypeMap = wipePuddleListeners &
-  lickPuddleListeners &
-  changeDiaperListeners &
+export type ListenerTypeMap = changeDiaperListeners &
   onABCLMessageListeners &
   diaperUsageSoundListeners &
-  diaperRubFrontListeners &
-  suckPacifierListeners &
-  suckThumbListeners &
-  diaperRubBackListeners &
-  diaperPatBackListeners &
-  diaperPatFrontListeners &
-  diaperSquishBackListeners &
-  diaperFaceSitListeners &
-  diaperFaceRubListeners &
-  diaperPourListeners &
   diaperPeeOthersDiaperListeners &
-  diaperSquishFrontListeners;
+  DeclarativeListeners;
 
 export type CombinedAction = {
   activity?: ABCLActivity;

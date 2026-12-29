@@ -39,32 +39,19 @@ export const useToiletFunction = () => {
   }
   sendABCLAction(actionMessage, undefined, "useToilet");
 };
-// if the regression is too high, deny toilet usage
 
 const Criteria = Printable(
   ComposePrerequisites(
     checkIsMentalRegressionTooHighSelf,
     DoCheckIf(
       // when CanUseBathroomWithDiaper is false or abclPlayer.settings.CanUseToilet is false then it will deny toilet
-      // usage by wetting their clothes or diaper; by flipping this conition here, it won't run the checks in
+      // usage by wetting their clothes or diaper; by flipping this condition here, it won't run the checks in
       // the nested compose, effectively early-exiting
       player => !((hasDiaper(player) && !abclPlayer.settings.CanUseBathroomWithDiaper) || !abclPlayer.settings.CanUseToilet),
       ComposePrerequisites(checkIsDiaperLocked, checkIsRestrained),
     ),
   ),
 );
-
-// function UseToiletCriteria(player: Character, silent?: boolean): CriteriaResult {
-//   let message = null;
-//   if (abclPlayer.stats.MentalRegression >= 0.3) message ??= "You feel uncomfortable, the toilet is cold and hard almost like ice. You can't use it.";
-//   // when CanUseBathroomWithDiaper is false or abclPlayer.settings.CanUseToilet is false then it will deny toilet usage by wetting their clothes or diaper.
-//   if ((hasDiaper(player) && !abclPlayer.settings.CanUseBathroomWithDiaper) || !abclPlayer.settings.CanUseToilet) return CriteriaResult.ok();
-//   if (hasDiaper(player) && isDiaperLocked()) message ??= "You can't use the toilet while your diaper is locked.";
-//   if (Player.IsRestrained()) message ??= "You are restrained.";
-
-//   if (!silent && message) sendChatLocal(message);
-//   return CriteriaResult.fromMessage(message);
-// }
 
 export const useToilet: CombinedAction = {
   activity: {
@@ -78,7 +65,6 @@ export const useToilet: CombinedAction = {
   command: {
     Tag: "use-toilet",
     Action: () => {
-      // if the regression is too high, deny toilet usage
       if (abclPlayer.stats.MentalRegression >= 0.3) {
         if (Player.ABCL.Settings.ExpressionsByActivities) {
           CharacterSetFacialExpression(Player, "Eyes", "Dizzy", 8);

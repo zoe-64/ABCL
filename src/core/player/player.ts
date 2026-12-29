@@ -9,8 +9,7 @@ import {
   PUDDLE_MAX_SIZE,
 } from "../../constants";
 import { MetabolismSettingValues, MiniGameDifficultyToNumber } from "../../types/types";
-import { suckPacifierFunction } from "../actions/suckPacifier";
-import { suckThumbFunction } from "../actions/suckThumb";
+import { dataActions } from "../actionBuilder";
 import { sendDataToAction } from "../hooks";
 import { MessMinigameResult, WetMinigameResult } from "../minigames/baseMinigame";
 import { syncData } from "../settings";
@@ -217,7 +216,7 @@ export const abclPlayer = {
     if (Player.ABCL.Settings.PauseStats) {
       if (!Player.ABCL.Settings.UnPauseStatsWhenDiapered || !hasDiaper()) return;
       sendChatLocal("Stats unpaused due to setting unpause when diapered.");
-      // re-enable stats if the player has a diaper on, since they can still have accidents
+      // safe to unpause: they can still have accidents while diapered
       Player.ABCL.Settings.PauseStats = false;
     }
 
@@ -234,9 +233,9 @@ export const abclPlayer = {
     ) {
       const suck = () => {
         if (hasPacifier(Player)) {
-          suckPacifierFunction(Player);
+          dataActions.suckPacifier.perform(Player);
         } else if (!Player.IsRestrained() && !Player.IsMouthBlocked()) {
-          suckThumbFunction(Player);
+          dataActions.suckThumb.perform(Player);
         }
       };
       promptAutoSuckVerification(suck);
@@ -305,7 +304,6 @@ export const abclPlayer = {
 
     if (!silent && previousPuddleSize === 0 && abclPlayer.stats.PuddleSize > 0) {
       sendABCLAction(grammar.flatten("#wetting-floor-action#"), undefined, "puddle");
-      //triggerDiaperUsageSound("puddle");
     }
     if (hasDiaper()) triggerDiaperUsageSound("diaper_wetting");
     else triggerDiaperUsageSound("misc_wetting");
@@ -587,7 +585,6 @@ export const abclPlayer = {
       return Player.ABCL.Stats.Incontinence.value;
     },
 
-    // intake
     set WaterIntake(value: number) {
       if (value < 0) value = 0;
       Player.ABCL.Stats.WaterIntake.value = value;
@@ -603,7 +600,6 @@ export const abclPlayer = {
       return Player.ABCL.Stats.FoodIntake.value;
     },
 
-    // bladder
     set BladderValue(value: number) {
       if (value < 0) value = 0;
       if (value > this.BladderSize * 2) value = this.BladderSize * 2;
@@ -641,7 +637,6 @@ export const abclPlayer = {
     get WetnessValue() {
       return Player.ABCL.Stats.Wetness.value;
     },
-    // computed
     set BladderFullness(value: number) {
       if (value < 0) value = 0;
 
@@ -652,7 +647,6 @@ export const abclPlayer = {
       return this.BladderValue / this.BladderSize;
     },
 
-    // bowel
     set BowelValue(value: number) {
       if (value < 0) value = 0;
       if (value > this.BowelSize * 2) value = this.BowelSize * 2;
@@ -686,7 +680,6 @@ export const abclPlayer = {
     get SoilinessValue() {
       return Player.ABCL.Stats.Soiliness.value;
     },
-    // computed
     set BowelFullness(value: number) {
       if (value < 0) value = 0;
       this.BowelValue = value * this.BowelSize;

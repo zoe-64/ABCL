@@ -336,7 +336,6 @@ const initHooks = async () => {
       const width = 512 * puddleSizeFactor;
       const height = 235 * puddleSizeFactor;
 
-      // Calculate the centered position
       const x = CharX + (250 * Zoom - width / 2);
       const y = CharY + (940 * Zoom - height / 2);
 
@@ -362,13 +361,11 @@ const initHooks = async () => {
       Stats: Player.ABCL.Stats,
       Version: ModVersion,
     });
-    // Tell everyone else to update their copy of our data, when we join a room.
     return next(args);
   });
 
   HookManager.hookFunction("ChatRoomMessage", 1, (args, next) => {
     if (args[0].Content === "ServerEnter" && args[0].Sender === Player.MemberNumber) {
-      // Announce (via an init packet) that we're ready to receive data models.
       sendRequestOtherDataPacket();
       return next(args);
     }

@@ -1,30 +1,18 @@
 import { ActivityManager, CustomActivity } from "@sugarch/bc-activity-manager";
 import { ActivityInfo } from "@sugarch/bc-mod-types";
 import { ABCLActivity, CombinedAction, CriteriaResult } from "src/types/types";
+import { assertActionsUnique, dataActions as d } from "./actionBuilder";
 import { changeDiaper } from "./actions/changeDiaper";
 import { checkDiaper } from "./actions/checkDiaper";
-import { diaperFaceRub } from "./actions/diaperFaceRub";
-import { diaperFaceSit } from "./actions/diaperFaceSit";
-import { diaperPatBack } from "./actions/diaperPatBack";
-import { diaperPatFront } from "./actions/diaperPatFront";
 import { diaperPeeOthersDiaper } from "./actions/diaperPeeOthersDiaper";
-import { diaperPour } from "./actions/diaperPour";
-import { diaperRubBack } from "./actions/diaperRubBack";
-import { diaperRubFront } from "./actions/diaperRubFront";
-import { diaperSquishBack } from "./actions/diaperSquishBack";
-import { diaperSquishFront } from "./actions/diaperSquishFront";
-import { lickPuddle } from "./actions/lickPuddle";
 import { makeAWish } from "./actions/makeAWish";
 import { diaperUsageSound, onABCLMessage } from "./actions/onABCLMessage";
 import { pauseStats } from "./actions/pauseStats";
-import { suckPacifier } from "./actions/suckPacifier";
-import { suckThumb } from "./actions/suckThumb";
 import { timeoutPunishmentCommand } from "./actions/timeoutPunishment";
 import { toPee } from "./actions/toPee";
 import { toPoop } from "./actions/toPoop";
 import { usePotty } from "./actions/usePotty";
 import { useToilet } from "./actions/useToilet";
-import { wipePuddle } from "./actions/wipePuddle";
 import { getCharacter } from "./player/playerUtils";
 import { sendChatLocal } from "./utils";
 
@@ -145,26 +133,28 @@ export const actions: CombinedAction[] = [
   toPoop,
   usePotty,
   useToilet,
-  lickPuddle,
-  wipePuddle,
-  suckPacifier,
-  suckThumb,
+  d.lickPuddle.action,
+  d.wipePuddle.action,
+  d.suckPacifier.action,
+  d.suckThumb.action,
   onABCLMessage,
   diaperUsageSound,
-  diaperFaceRub,
-  diaperFaceSit,
-  diaperPatBack,
-  diaperPatFront,
+  d.diaperFaceRub.action,
+  d.diaperFaceSit.action,
+  d.diaperPatBack.action,
+  d.diaperPatFront.action,
   diaperPeeOthersDiaper,
-  diaperPour,
-  diaperRubFront,
-  diaperRubBack,
-  diaperSquishBack,
-  diaperSquishFront,
+  d.diaperPour.action,
+  d.diaperRubFront.action,
+  d.diaperRubBack.action,
+  d.diaperSquishBack.action,
+  d.diaperSquishFront.action,
   pauseStats,
   makeAWish,
   timeoutPunishmentCommand,
 ];
+
+assertActionsUnique(actions);
 
 export const commands = actions.reduce((commands, { command }) => (command ? [...commands, command] : commands), [] as ICommand[]);
 export const activites = actions.reduce(

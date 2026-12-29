@@ -42,10 +42,8 @@ export default function StatsPanel(): h.JSX.Element {
   const [memberNumber, setMemberNumber] = useState(0);
 
   useEffect(() => {
-    const handleUpdate = () => {
-      // Force re-render by updating a dummy state if needed
-      // Alternatively, rely on memberNumber changes
-    };
+    // no-op on purpose: re-rendering happens through setMemberNumber
+    const handleUpdate = () => {};
     abclStatsWindow.setState = handleUpdate;
     abclStatsWindow.setMemberNumber = setMemberNumber;
     return () => {
@@ -57,7 +55,6 @@ export default function StatsPanel(): h.JSX.Element {
   const selectedCharacter = getCharacter(memberNumber);
   const isABCL = selectedCharacter && isABCLPlayer(selectedCharacter);
 
-  // Calculate stats directly from the selected character
   const shouldObfuscate = Player.MemberNumber === memberNumber && Player.ABCL.Settings.HideStats;
   const regression = isABCL ? selectedCharacter.ABCL!.Stats.MentalRegression.value : 0;
   const incontinence = isABCL ? selectedCharacter.ABCL!.Stats.Incontinence.value : 0;

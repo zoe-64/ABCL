@@ -4,7 +4,6 @@ import { getCrafts, sendChatLocal } from "../utils";
 import { abclPlayer, queueUpdatePlayerClothes, updatePlayerClothes } from "./player";
 import { getVerb, isABCLPlayer } from "./playerUtils";
 
-// Is/Has
 export const isOwned = (player: Character = Player): boolean => {
   return !window?.LITTLISH_CLUB || LittlishAPIWrapper.getMommyOf(player) !== null || LittlishAPIWrapper.getCaregiversOf(player).length > 0;
 };
@@ -75,7 +74,6 @@ export const isWearingBabyClothes = () => {
     return ABCLdata.ItemDefinitions.BabyItems.includes(clothing.Asset.DynamicGroupName + clothing.Asset.Name);
   });
 };
-// Color
 export function averageColor(color_1: string, color_2: string, ratio: number = 0.5): BCColor {
   const rgb_1 = DrawHexToRGB(color_1 as HexColor);
   const rgb_2 = DrawHexToRGB(color_2 as HexColor);
@@ -109,8 +107,6 @@ export const getLayerIndexFromColorIndex = (colorIndex: number, asset: Asset) =>
 export const setDiaperColor = (slot: AssetGroupName, primaryColor: string, player: Character = Player, refresh: boolean = true) => {
   if (Player.ABCL.Settings.DisableDiaperStains) return;
   const item = InventoryGet(player, slot);
-
-  // DiaperDiscolorationLayer i.e diaper discoloration protection
 
   if (item && item.Asset && isDiaper(item)) {
     const color = !item.Color || typeof item.Color === "string" ? [...item.Asset.DefaultColor] : [...item.Color];
@@ -148,9 +144,6 @@ export const updateDiaperColor = (refresh: boolean = true) => {
   const wetColor = mixLevels(wetLevel, ABCLdata.DiaperColors["maximumwet"], ABCLdata.DiaperColors["middlewet"], ABCLdata.DiaperColors["clean"]);
 
   // lower is more mess higher is more wet
-  // when both are equal it should be 0.5
-  // if wet is 0 and mess is one then it should be 1
-  // if wet is 1 and mess is 0 then it should be 0
   const mixedLevel = Math.max(Math.min((messLevel + (1 - wetLevel)) / 2, 1), 0);
   const primaryColor = averageColor(messColor, wetColor, mixedLevel);
 
@@ -163,7 +156,6 @@ export const updateDiaperColor = (refresh: boolean = true) => {
   setDiaperColor("SuitLower_笨笨蛋Luzi", primaryColor, Player, refresh);
 };
 
-// Size
 export function getPlayerDiaperSize(player: Character = Player): number {
   const pelvisItem = InventoryGet(player, "ItemPelvis");
   const panties = InventoryGet(player, "Panties");
@@ -210,7 +202,6 @@ export function getPlayerUnderwear(player: Character = Player): Item[] {
   });
 }
 
-// incontinence
 export const incontinenceLimitFormula = (incontinence: number) => {
   return 0.9 - incontinence * 0.5;
 };
@@ -223,7 +214,6 @@ export function incontinenceChanceFormula(incontinence: number, fullness: number
   return Math.min(Math.max(threshold, 0), 1);
 }
 
-// mental regression
 export const mentalRegressionBonus = () => {
   const matches = Player.Appearance.filter(clothing => {
     const key = clothing.Asset.DynamicGroupName + clothing.Asset.Name;
@@ -397,7 +387,6 @@ export const getDiaperVerb = (player: Character) => {
   const wetnessVerb = getVerb(wetnessVerbs, wetnessPercent);
   const soilinessVerb = getVerb(soilinessVerbs, soilinessPercent);
 
-  // Combined states for high levels of both
   if (soilinessPercent > 90) {
     return "stinky";
   }

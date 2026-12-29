@@ -268,7 +268,6 @@ export class DistractionRushGame extends BaseMiniGame {
     const selectedOptions: { text: string; isGood: boolean }[] = [goodOption, ...badCandidates];
     const shuffledOptions: { text: string; isGood: boolean }[] = shuffleArray(selectedOptions);
 
-    // 4. Create buttons for each
     shuffledOptions.forEach(option => {
       const button = this.CreateOption(option.text, option.isGood);
       container.appendChild(button);

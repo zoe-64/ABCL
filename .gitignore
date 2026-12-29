@@ -6,3 +6,4 @@ dist/abcl.js
 /versions/dev
 package-lock.json
 tsconfig.json
+/.context
